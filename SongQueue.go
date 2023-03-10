@@ -1,6 +1,8 @@
 package main
 
-import "github.com/faiface/beep"
+import (
+	"github.com/faiface/beep"
+)
 
 type Queue struct {
 	streamers []beep.Streamer
@@ -29,7 +31,7 @@ func (q *Queue) Stream(samples [][2]float64) (n int, ok bool) {
 		// If it's drained, we pop it from the queue, thus continuing with
 		// the next streamer.
 		if !ok {
-			q.streamers = q.streamers[1:]
+			q.Pop()
 		}
 		// We update the number of filled samples.
 		filled += n

@@ -20,6 +20,8 @@ func main() {
 	retcode := 0
 	defer func() { os.Exit(retcode) }()
 
+	SetTitle("Simple MP3 Reader")
+
 	progressbarGenericOption := []progressbar.Option{
 		progressbar.OptionSetWriter(ansi.NewAnsiStdout()),
 		progressbar.OptionEnableColorCodes(true),
