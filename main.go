@@ -142,6 +142,16 @@ func main() {
 					gonext = true
 					break commandloop
 				}
+				if event.Rune == 'd' {
+					speaker.Lock()
+					song.Add(time.Second)
+					speaker.Unlock()
+				}
+				if event.Rune == 'a' {
+					speaker.Lock()
+					song.Add(-time.Second)
+					speaker.Unlock()
+				}
 				if event.Rune == 'k' || event.Key == keyboard.KeySpace {
 					speaker.Lock()
 					song.Pause(!song.ctrl.Paused)

@@ -51,3 +51,20 @@ func (s *Song) Pause(value bool) {
 func (s *Song) Volume(value float64) {
 	s.volume.Volume = value
 }
+
+func (s *Song) Len() int {
+	return s.streamer.Len()
+}
+
+func (s *Song) Add(p time.Duration) error {
+	newPos := s.streamer.Position() + s.format.SampleRate.N(p)
+
+	if newPos < 0 {
+		newPos = 0
+	}
+	if newPos >= s.streamer.Len() {
+		newPos = s.streamer.Len() - 1
+	}
+
+	return s.streamer.Seek(newPos)
+}
