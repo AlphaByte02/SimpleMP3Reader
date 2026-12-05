@@ -34,7 +34,7 @@ func NewSong(songName string, sampleRate beep.SampleRate) (*Song, error) {
 	length := format.SampleRate.D(streamer.Len()).Round(time.Second)
 	ctrl := &beep.Ctrl{Streamer: streamer, Paused: false}
 	resampled := beep.Resample(4, format.SampleRate, sampleRate, ctrl)
-	volume := &effects.Volume{Streamer: resampled, Base: 2}
+	volume := &effects.Volume{Streamer: resampled, Base: 10}
 	s := &Song{songName, length, streamer, resampled, ctrl, volume, &format}
 
 	return s, nil
@@ -48,8 +48,9 @@ func (s *Song) Pause(value bool) {
 	s.ctrl.Paused = value
 }
 
-func (s *Song) Volume(value float64) {
-	s.volume.Volume = value
+func (s *Song) Volume(db float64) {
+	// Base 10 means the exponent is dB/10, per beep docs.
+	s.volume.Volume = db / 10
 }
 
 func (s *Song) Len() int {

@@ -43,20 +43,6 @@ func (q *Queue) Clear() {
 	q.streamers = nil
 }
 
-func (q *Queue) Pop() {
-	q.PopNumber(1)
-}
-
-func (q *Queue) PopNumber(number int) {
-	if len(q.streamers) > number {
-		q.streamers = q.streamers[number:]
-	}
-}
-
-func (q *Queue) Len() int {
-	return len(q.streamers)
-}
-
 func (q *Queue) Err() error {
 	return nil
 }
